@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Generative Art -Draw-</title>
+<style>
+body {
+ margin: 0;
+}
+#canvas {
+ width: 100vw;
+ height: 100vh;
+ background: #111;
+ position: relative;
+ overflow: hidden;
+}
+.circle {
+ position: absolute;
+ border-radius: 50%;
+}
+</style>
+</head>
+<body>
+
+<div id="canvas"></div>
+
+<script src="https://code.jquery.com/jquery.js"></script>
+<script>
+$('#canvas').on('click', make);
+
+function make(e){
+ var size = Math.random() * 100 + 20;
+ var x = e.clientX - size/2;
+ var y = e.clientY - size/2;
+ var r = Math.floor(Math.random() * 256);
+ var g = Math.floor(Math.random() * 256);
+ var b = Math.floor(Math.random() * 256);
+ var a = Math.random();
+ var $circle = $('<div></div>')
+  .addClass('circle')
+  .css({
+    width: size + 'px',
+    height: size + 'px',
+    left: x + 'px',
+    top: y + 'px',
+    backgroundColor: `rgba(${r}, ${g}, ${b}, ${a})`
+  });
+ $('#canvas').append($circle);
+}
+</script>
+</body>
+</html>
